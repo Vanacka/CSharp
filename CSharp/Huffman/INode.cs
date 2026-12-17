@@ -4,16 +4,16 @@ namespace CSharp.Huffman;
 
 public interface INode
 {
-    int Weight { get; init; }
+    long Weight { get; init; }
     string Print();
 }
 
 public class Leaf : INode
 {
-    public int Weight { get; init; }
+    public long Weight { get; init; }
     public int Symbol { get; init; }
 
-    public Leaf(int weight, int symbol)
+    public Leaf(long weight, int symbol)
     {
         Weight = weight;
         Symbol = symbol;
@@ -29,7 +29,7 @@ public class InternalNode : INode
 {
     public INode Left { get; init; }
     public INode Right { get; init; } 
-    public int Weight { get; init; }
+    public long Weight { get; init; }
     public int Time { get; init; }
 
     public InternalNode(INode left, INode right, int time)

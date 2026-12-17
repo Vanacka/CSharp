@@ -4,7 +4,7 @@ public class Huffman
 {
     private TextWriter _writer;
     private FileStream _reader;
-    private int[] _byteFrequency =  new int[256];
+    private long[] _byteFrequency =  new long[256];
 
     public Huffman(TextWriter writer,  FileStream reader)
     {
@@ -27,7 +27,7 @@ public class Huffman
         {
             if (_byteFrequency[i] > 0)
             {
-                leafNodes.Add(huffmanProcessor.CreateLeaf(i,  _byteFrequency[i]));
+                leafNodes.Add(huffmanProcessor.CreateLeaf(_byteFrequency[i], i));
             }
         }
 

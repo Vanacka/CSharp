@@ -9,9 +9,9 @@ public class HuffmanProcessor
         _writer = writer;
     }
     
-    public INode CreateLeaf(int value, int frequency)
+    public INode CreateLeaf(long weight, int symbol)
     {
-        return new Leaf(frequency, value);
+        return new Leaf(weight, symbol);
     }
 
     public void Finish(List<INode> nodes)

@@ -4,5 +4,5 @@ obj/
 riderModule.iml
 /_ReSharper.Caches/
 CSharp.sln.DotSettings.user
-/BenchmarkDotNet.Artifacts/
+/CSharp/BenchmarkDotNet.Artifacts/
 .idea

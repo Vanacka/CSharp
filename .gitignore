@@ -3,3 +3,6 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
+CSharp.sln.DotSettings.user
+/BenchmarkDotNet.Artifacts/
+.idea

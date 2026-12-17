@@ -6,6 +6,9 @@ public class TextJustifierProcessor : ITokenProcessor
     private TextWriter _writer;
     private Queue<string> _line = new Queue<string>();
     private int _letterCount;
+    private bool _paragraphEnded;
+    public string NewLineCharacter { get; init; }
+    public char SpaceCharacter { get; init; }
 
     public TextJustifierProcessor(TextWriter writer, int rowWidth)
     {
@@ -18,11 +21,16 @@ public class TextJustifierProcessor : ITokenProcessor
         switch (token.Type)
         {
             case TokenType.Word:
+                if (_paragraphEnded)
+                {
+                    _writer.Write(NewLineCharacter);
+                    _paragraphEnded = false;
+                }
                 AddWordToLine(token.Value);
                 break;
             case TokenType.EndOfParagraph:
                 WriteLastLine();
-                _writer.Write('\n');
+                _paragraphEnded = true;
                 break;
         }
     }
@@ -65,12 +73,12 @@ public class TextJustifierProcessor : ITokenProcessor
                     {
                         currentGap++;
                     }
-                    _writer.Write(new string(' ', currentGap));
+                    _writer.Write(new string(SpaceCharacter, currentGap));
                     gapIndex++;
                 }
             }
         }
-        _writer.Write('\n');
+        _writer.Write(NewLineCharacter);
         _letterCount = 0;
     }
     
@@ -81,11 +89,11 @@ public class TextJustifierProcessor : ITokenProcessor
         bool firstWordOnLine = true;
         while (_line.Count > 0)
         {
-            if (!firstWordOnLine) _writer.Write(' ');
+            if (!firstWordOnLine) _writer.Write(SpaceCharacter);
             _writer.Write(_line.Dequeue());
             firstWordOnLine = false;
         }
-        _writer.Write('\n');
+        _writer.Write(NewLineCharacter);
         _letterCount = 0;
     }
 }

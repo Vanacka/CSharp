@@ -23,8 +23,8 @@ public class WordCountApp
         try
         {
             using TextReader reader = File.OpenText(input);
-            WordCounter wordCounter = new WordCounter(reader);
-            wordCounter.Run();
+            //WordCounter wordCounter = new WordCounter(reader);
+            //wordCounter.RunBenchmarkDictionary();
         }
         catch (Exception ex) when (
             ex is IOException ||

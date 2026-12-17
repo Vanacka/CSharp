@@ -3,6 +3,7 @@ namespace CSharp;
 public class WordCounter
 {
     private TextReader _reader;
+    private IDictionary<string, int> _dictionary;
     
     public WordCounter(TextReader reader)
     {
@@ -12,7 +13,7 @@ public class WordCounter
     public void Run()
     {
         ITokenReader tokenReader = new TokenReader(_reader);
-        ITokenProcessor processor = new WordCountProcessor();
+        ITokenProcessor processor = new WordCountProcessor(_dictionary, false);
         while (true)
         {
             Token token = tokenReader.ReadNextToken();

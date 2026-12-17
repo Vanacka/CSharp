@@ -2,7 +2,14 @@ namespace CSharp;
 
 public class WordCountProcessor : ITokenProcessor
 {
-    private Dictionary<string, int> _wordCounts = new Dictionary<string, int>();
+    private IDictionary<string, int> _wordCounts;
+    private bool _sort;
+
+    public WordCountProcessor(IDictionary<string, int> wordCounts, bool sort)
+    {
+        _wordCounts = wordCounts;
+        _sort = sort;
+    }
     public void ProcessToken(Token token)
     {
         if (token.Type == TokenType.Word)
@@ -20,11 +27,19 @@ public class WordCountProcessor : ITokenProcessor
 
     public void Finish()
     {
-        var keys = _wordCounts.Keys.ToList();
-        keys.Sort();
-        foreach (var key in keys)
+        if (!_sort)
         {
-            Console.WriteLine($"{key}: {_wordCounts[key]}");
+            foreach (KeyValuePair<string, int> pair in _wordCounts.OrderBy(x => x.Key))
+            {
+                Console.WriteLine($"{pair.Key}: {pair.Value}");
+            }
+        }
+        else
+        {
+            foreach (var pair in _wordCounts)
+            {
+                Console.WriteLine($"{pair.Key}: {pair.Value}");
+            }
         }
     }
 }

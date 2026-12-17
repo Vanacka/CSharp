@@ -1,6 +1,7 @@
 namespace CSharp;
 
-public class ITokenProcessor
+public interface ITokenProcessor
 {
-    
+    void ProcessToken(Token token);
+    void Finish();
 }

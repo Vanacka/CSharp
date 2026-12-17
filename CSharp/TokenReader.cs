@@ -8,13 +8,13 @@ public enum TokenType
     EndOfFile,
     WhiteSpace,
     NewLine,
+    EndOfParagraph,
     Empty
 }
 
-
 public interface ITokenReader
 {
-    public Token ReadNextToken();
+    Token ReadNextToken();
 }
 public readonly struct Token
 {
@@ -93,6 +93,70 @@ public class TokenReader : ITokenReader
             }
             _currentWord.Append(chr);
             _reader.Read();
+        }
+    }
+}
+
+public class ParagraphDetectingTokenReaderDecorator : ITokenReader
+{
+    private ITokenReader _reader;
+    private int _newLineCount;
+    private bool _isThereWord;
+    private Token? _pendingWord;
+    
+        
+    public ParagraphDetectingTokenReaderDecorator (ITokenReader reader)
+    {
+        _newLineCount = 0;
+        _reader = reader;
+        _isThereWord = false;
+        _pendingWord = null;
+    }
+
+    public Token ReadNextToken()
+    {
+        // Returns Word that indicated Paragraph end
+        if (_pendingWord != null)
+        {
+            Token pendingWord = (Token)_pendingWord;
+            _pendingWord = null;
+            return pendingWord;
+        }
+        while (true)
+        {
+            Token token = _reader.ReadNextToken();
+
+            switch (token.Type)
+            {
+                // Ignore WhiteSpaces
+                case TokenType.WhiteSpace:
+                    break;
+                // Count NewLines
+                case TokenType.NewLine:
+                    _newLineCount++;
+                    break;
+                // Returns Word and decides if there is new Paragraph
+                case TokenType.Word:
+                    bool isParagraph = _isThereWord && (_newLineCount >= 2);
+                    _newLineCount = 0;
+                    _isThereWord = true;
+                    // If there was >= 2 NewLines, then this Word is the beginning of new Paragraph
+                    if (isParagraph)
+                    {
+                        _pendingWord = token;
+                        return new Token(TokenType.EndOfParagraph, "");
+                    }
+                    return token;
+                // Returns EndOfFile no new Paragraph can begin after
+                case TokenType.EndOfFile:
+                    if (_isThereWord)
+                    {
+                        _isThereWord = false;
+                        _pendingWord = token;
+                        return new Token(TokenType.EndOfParagraph, "");
+                    }
+                    return token;
+            }
         }
     }
 }

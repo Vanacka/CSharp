@@ -1,4 +1,5 @@
 namespace CSharp;
+using System;
 
 public class TextJustifyApplication
 {

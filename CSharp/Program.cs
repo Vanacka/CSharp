@@ -1,5 +1,5 @@
 ﻿using CSharp;
-using CSharp.Huffman;
+using NezarkaBookstore;
 
 namespace CSharp;
 
@@ -7,7 +7,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        var huffmanApp = new HuffannApp(Console.Out);
-        huffmanApp.Run(args);
+        var nezarkaApplication = new NezarkaApplication(Console.In, Console.Out);
+        nezarkaApplication.Run();
     }
 }
